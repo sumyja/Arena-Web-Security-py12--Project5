@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Freelance Manager{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <div class="fs-1 text-primary mb-2"><i class="bi bi-person-plus"></i></div>
+                    <h3 class="fw-bold">Create Account</h3>
+                    <p class="text-muted small">Sign up to manage your freelance business</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('register') }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="username" name="username" value="{{ username or '' }}" required placeholder="e.g. john_doe">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ name or '' }}" placeholder="John Doe">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                        <input type="password" class="form-control" id="password" name="password" required minlength="6" placeholder="At least 6 characters">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="confirm_password" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" required minlength="6" placeholder="Repeat password">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2">Register</button>
+                </form>
+
+                <div class="text-center mt-3 pt-3 border-top">
+                    <span class="small text-muted">Already have an account? <a href="{{ url_for('login') }}">Sign In</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
